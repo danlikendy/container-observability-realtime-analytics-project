@@ -1,0 +1,52 @@
+services:
+  ledger:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: ["python", "-m", "haobserve.services.ledger"]
+    environment:
+      PORT: "8081"
+      # Каждый 20-й вызов — контролируемый отказ, чтобы на стенде был поток ошибок.
+      LEDGER_FAIL_EVERY: "20"
+    ports:
+      - "8081:8081"
+
+  gateway:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: ["python", "-m", "haobserve.services.gateway"]
+    environment:
+      PORT: "8080"
+      LEDGER_URL: "http://ledger:8081/api/postings"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - ledger
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.114.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./otel-collector.yaml:/etc/otelcol/config.yaml:ro
+      - otel-storage:/var/lib/otelcol/file_storage
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+      - "8889:8889"
+    depends_on:
+      - gateway
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - gateway
+      - ledger
+      - otel-collector
+
+volumes:
+  otel-storage:

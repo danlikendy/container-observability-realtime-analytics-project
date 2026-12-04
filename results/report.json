@@ -1,0 +1,144 @@
+{
+  "method": "HaObserve",
+  "durability": [
+    {
+      "name": "backend_outage_and_collector_crash",
+      "n_events": 5000,
+      "backend_down": [
+        1000,
+        2200
+      ],
+      "collector_down": [
+        1400,
+        1700
+      ],
+      "memory_capacity": 400,
+      "spool_capacity": 800,
+      "modes": [
+        {
+          "mode": "sync",
+          "emitted": 5000,
+          "delivered": 3800,
+          "dropped_ingress": 1200,
+          "dropped_overflow": 0,
+          "wiped": 0,
+          "left_in_buffer": 0,
+          "capacity": 0,
+          "loss_ratio": 0.24,
+          "lost": 1200
+        },
+        {
+          "mode": "memory",
+          "emitted": 5000,
+          "delivered": 4200,
+          "dropped_ingress": 300,
+          "dropped_overflow": 100,
+          "wiped": 400,
+          "left_in_buffer": 0,
+          "capacity": 400,
+          "loss_ratio": 0.16,
+          "lost": 800
+        },
+        {
+          "mode": "haobserve",
+          "emitted": 5000,
+          "delivered": 4600,
+          "dropped_ingress": 0,
+          "dropped_overflow": 400,
+          "wiped": 0,
+          "left_in_buffer": 0,
+          "capacity": 800,
+          "loss_ratio": 0.08,
+          "lost": 400
+        }
+      ]
+    },
+    {
+      "name": "collector_crash_backend_healthy",
+      "n_events": 5000,
+      "backend_down": null,
+      "collector_down": [
+        2000,
+        2300
+      ],
+      "memory_capacity": 400,
+      "spool_capacity": 800,
+      "modes": [
+        {
+          "mode": "sync",
+          "emitted": 5000,
+          "delivered": 4700,
+          "dropped_ingress": 300,
+          "dropped_overflow": 0,
+          "wiped": 0,
+          "left_in_buffer": 0,
+          "capacity": 0,
+          "loss_ratio": 0.06,
+          "lost": 300
+        },
+        {
+          "mode": "memory",
+          "emitted": 5000,
+          "delivered": 4700,
+          "dropped_ingress": 300,
+          "dropped_overflow": 0,
+          "wiped": 0,
+          "left_in_buffer": 0,
+          "capacity": 400,
+          "loss_ratio": 0.06,
+          "lost": 300
+        },
+        {
+          "mode": "haobserve",
+          "emitted": 5000,
+          "delivered": 5000,
+          "dropped_ingress": 0,
+          "dropped_overflow": 0,
+          "wiped": 0,
+          "left_in_buffer": 0,
+          "capacity": 800,
+          "loss_ratio": 0.0,
+          "lost": 0
+        }
+      ]
+    }
+  ],
+  "correlation": {
+    "config": {
+      "n_ticks": 1000,
+      "requests_per_tick": 100,
+      "baseline_error_ratio": 0.01,
+      "incident_start": 600,
+      "incident_end": 680,
+      "incident_error_ratio": 0.22,
+      "metric_blip_start": 200,
+      "metric_blip_end": 210,
+      "metric_blip_ratio": 0.15,
+      "log_noise_start": 400,
+      "log_noise_end": 420,
+      "log_noise_count": 40,
+      "metric_threshold": 0.05,
+      "metric_consecutive": 3,
+      "log_window": 15,
+      "log_threshold": 30
+    },
+    "detectors": [
+      {
+        "name": "metric_only",
+        "first_fire": 602,
+        "delay": 2,
+        "false_episodes": 1,
+        "fires_inside_incident": 78,
+        "fires_outside_incident": 8
+      },
+      {
+        "name": "haobserve_conjunction",
+        "first_fire": 602,
+        "delay": 2,
+        "false_episodes": 0,
+        "fires_inside_incident": 78,
+        "fires_outside_incident": 0
+      }
+    ]
+  }
+}

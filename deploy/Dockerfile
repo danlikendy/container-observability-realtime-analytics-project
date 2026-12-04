@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY haobserve ./haobserve
+ENV PYTHONPATH=/app PYTHONUNBUFFERED=1
+
+EXPOSE 8080
