@@ -3,7 +3,7 @@
 ВКР: **Разработка системы мониторинга и логирования для контейнеризированных приложений с использованием отказоустойчивых решений и аналитики в реальном времени в интересах российской компании**.
 
 Канонический текст и как он собран: `docs/vkr/README.md`.  
-Документ: https://docs.google.com/document/d/14tksxQPstVoi_tYvGE0vIJMZoe1wTpWwN-wy6p1WqCQ/edit
+Документ: https://docs.google.com/document/d/1ycbrSUbuXVM_8Qc6cRPnJnV9-wDMJQzDX6MuqDZiKpE/edit
 
 Метод: **HaObserve** – журнал телеметрии не принадлежит процессу коллектора, инцидент поднимается по совместному порогу доли ошибок и журнальной пачки. Обоснование выбора: `docs/research/observability-ha-2026.md`. Слои стенда и протокола: `docs/architecture.md`.
 
@@ -47,6 +47,6 @@ python -m haobserve.loadgen
 | `docs/research/` | Ресерч, из которого выбран метод |
 | `docs/architecture.md` | Что доказательство, что стенд |
 | `docs/vkr/` | Ссылки на Google-документ, формулы, статус глав |
-| `docs/figures/` | Рисунки 1.1–1.3 и картинки формул (1.1)–(1.6) |
+| `docs/figures/` | Рисунки 1.1–1.3. Формулы (1.1)–(1.6) в документе набраны уравнениями |
 | `docs/research/observability-2026-end.md` | Срез наблюдаемости на 31.12.2026 |
 | `results/report.json` | Отчёт последнего прогона |
