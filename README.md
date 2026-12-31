@@ -47,5 +47,6 @@ python -m haobserve.loadgen
 | `docs/research/` | Ресерч, из которого выбран метод |
 | `docs/architecture.md` | Что доказательство, что стенд |
 | `docs/vkr/` | Ссылки на Google-документ, формулы, статус глав |
-| `docs/figures/` | Рисунки 1.1–1.2 и картинки формул (1.1)–(1.6) |
+| `docs/figures/` | Рисунки 1.1–1.3 и картинки формул (1.1)–(1.6) |
+| `docs/research/observability-2026-end.md` | Срез наблюдаемости на 31.12.2026 |
 | `results/report.json` | Отчёт последнего прогона |
